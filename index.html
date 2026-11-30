@@ -252,7 +252,7 @@
 
 <script>
 (function(){
-  var PRIVACY_URL = "https://onlyfans.com/sou.mineirinha";  // <- troque por modelo
+  var PRIVACY_URL = "/bio.html";  // chooser page (OF + Telegram)
   try{
     var dest = PRIVACY_URL;
     document.querySelectorAll('.golink').forEach(function(a){ a.setAttribute('href', dest); a.removeAttribute('target'); a.removeAttribute('rel'); });
@@ -262,7 +262,7 @@
   }catch(e){}
   try{
     var uaX=navigator.userAgent||"";
-    var isWV=/Instagram|FBAN|FBAV|FB_IAB|Line\/|Messenger/i.test(uaX);
+    var isWV=false;
     var isAnd=/Android/i.test(uaX), isIOS=/iPhone|iPad|iPod/i.test(uaX);
     if(isWV){
       document.querySelectorAll('.golink').forEach(function(a){
