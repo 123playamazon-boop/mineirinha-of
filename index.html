@@ -254,9 +254,8 @@
 (function(){
   var PRIVACY_URL = "https://onlyfans.com/sou.mineirinha";  // <- troque por modelo
   try{
-    var q=location.search;
-    var dest = q ? PRIVACY_URL + (PRIVACY_URL.indexOf('?')>-1?'&':'?') + q.slice(1) : PRIVACY_URL;
-    document.querySelectorAll('.golink').forEach(function(a){ a.setAttribute('href', dest); });
+    var dest = PRIVACY_URL;
+    document.querySelectorAll('.golink').forEach(function(a){ a.setAttribute('href', dest); a.removeAttribute('target'); a.removeAttribute('rel'); });
   }catch(e){}
   try{var ua=navigator.userAgent||"";
     if(/Instagram|FBAN|FBAV|FB_IAB|Line\/|Messenger/i.test(ua)){document.getElementById('warn').classList.add('show');}
