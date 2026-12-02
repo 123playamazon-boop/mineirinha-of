@@ -24,7 +24,7 @@
     color:var(--fg); margin:0; min-height:100dvh;
     padding-left:max(18px,env(safe-area-inset-left,0px)); padding-right:max(18px,env(safe-area-inset-right,0px));
     display:flex; flex-direction:column; align-items:center; overflow-x:hidden}
-  .wrap{width:100%; max-width:470px; margin:0 auto; padding-block:20px 42px}
+  .wrap{width:100%; max-width:470px; margin:0 auto; padding-block:20px 104px}
 
   .online{display:flex; align-items:center; justify-content:center; gap:8px; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#2fd46a; font-weight:800; margin-bottom:13px}
   .dot{width:9px;height:9px;border-radius:50%;background:#2fd46a;box-shadow:0 0 12px #2fd46a;animation:pulse 1.5s infinite}
@@ -137,6 +137,8 @@
   .toast .tx{font-size:12.5px; line-height:1.32; color:#eadfce} .toast .tx b{color:#fff}
   .toast .tt{font-size:10px; color:#2fd46a; font-weight:700; margin-top:2px; display:flex; align-items:center; gap:5px}
   .toast .tt .d{width:6px;height:6px;border-radius:50%;background:#2fd46a;box-shadow:0 0 7px #2fd46a}
+
+.msticky{position:fixed; left:0; right:0; bottom:0; z-index:35; padding:10px max(12px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-right,0px)); background:rgba(6,6,7,.96); backdrop-filter:blur(10px); border-top:1px solid var(--line)}.msticky a{display:block; max-width:470px; margin:0 auto; text-decoration:none; text-align:center; color:#fff; font-weight:800; font-size:16px; background:linear-gradient(135deg,#ff2a37,var(--accent)); padding:15px 18px; border-radius:14px; box-shadow:0 8px 22px rgba(225,29,42,.4)}
 </style>
 </head>
 <body>
@@ -230,19 +232,7 @@
   <div class="ctasub">by entering, you confirm you’re 18 or older 🙈</div>
   <button class="copybtn" id="copy">or copy the link to open in your browser</button>
 
-  <div class="thread">
-    <div class="th"><b>💬 Comments</b><span class="cnt" id="ccount">2,418</span></div>
-    <div class="dsub">illustrative comments · people who already joined</div>
-    <div id="cmts"></div>
-    <div class="loadmore" id="more">see more comments ▾</div>
-  </div>
-
   <div class="foot">Content for adults 18+.<br>By continuing, you confirm you are 18 or older.</div>
-</div>
-
-<div class="toast" id="toast">
-  <div class="ta" id="toastAv">R</div>
-  <div><div class="tx" id="toastTx"><b>Rafael</b> de São Paulo<br>acabou de entrar no VIP</div><div class="tt"><span class="d"></span><span id="toastTt">agora mesmo</span></div></div>
 </div>
 
 <div class="iosov" id="iosov">
@@ -295,9 +285,6 @@
       var cl=document.getElementById('iosclose'); if(cl) cl.onclick=function(){ ov.classList.remove('show'); };
     }catch(e){}
   }
-  try{var el=document.getElementById('cnt'); var v=3812;
-    setInterval(function(){ v += Math.floor(Math.random()*7)+1; el.textContent = v.toLocaleString('en-US'); }, 2200);
-  }catch(e){}
   try{var cb=document.getElementById('copy');
     cb.addEventListener('click',function(){
       var url=document.getElementById('go').href;
@@ -305,55 +292,10 @@
       else{cb.textContent=url;}
     });
   }catch(e){}
-
-  var V='<svg class="vf" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 1.8 3 .2.9 2.9 2.4 1.8-.9 2.9.9 2.9-2.4 1.8-.9 2.9-3 .2L12 22l-2.4-1.8-3-.2-.9-2.9L3.3 15.3l.9-2.9-.9-2.9 2.4-1.8.9-2.9 3-.2L12 2z" fill="#e8b65a"/><path d="M8.5 12.2l2.3 2.3 4.5-4.8" stroke="#1a120a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function clr(s){var h=0;for(var i=0;i<s.length;i++)h=s.charCodeAt(i)+((h<<5)-h);var a=Math.abs(h)%42,b=(a+22)%50;return 'linear-gradient(135deg,hsl('+a+',72%,52%),hsl('+b+',66%,47%))';}
-  function cmt(x){
-    var rep = x[4] ? '<div class="c reply"><div class="av" style="background:linear-gradient(135deg,#e11d2a,#7a1420)">M</div><div class="bub"><div class="box"><div class="nm reply">Mineirinha '+V+'</div><div class="msg">'+x[4]+'</div></div><div class="meta"><span class="lk">like</span><span>reply</span></div></div></div>' : '';
-    return '<div class="c"><div class="av" style="background:'+clr(x[0])+'">'+x[0][0]+'</div><div class="bub"><div class="box"><div class="nm">'+x[0]+'</div><div class="msg">'+x[1]+'</div></div><div class="meta"><span class="lk">like · '+x[2]+'</span><span class="rp">reply</span><span>'+x[3]+'</span></div>'+rep+'</div></div>';
-  }
-  var comments=[
-    ["Ryan M.","just subscribed and I’m already obsessed, she actually replies 😍","41","2 min ago","aww so happy you’re here babe 🙈"],
-    ["Mike D.","guys it’s real, not fake. replied to my hi instantly lol","58","5 min ago",""],
-    ["Chris P.","was skeptical thinking it was a scam… pleasantly surprised, it’s really her","33","7 min ago",""],
-    ["Jake C.","she sent me a voice note back already, this is unreal 🔥","67","11 min ago","and there’s a lot more where that came from 😏"],
-    ["Tyler B.","best money I’ve spent this month, no joke","22","14 min ago",""],
-    ["Josh A.","content is way better than I expected, so worth it","45","18 min ago",""],
-    ["Brandon R.","replied super fast, thought it’d take forever. recommend 👏","17","23 min ago",""],
-    ["Kevin S.","came just to look and ended up here for hours 😅","29","27 min ago",""],
-    ["Derek L.","genuinely so sweet and attentive, top notch","19","31 min ago",""],
-    ["Aaron G.","can confirm it’s really her, no bot. amazing 🔥","38","36 min ago",""]
-  ];
-  var box=document.getElementById('cmts'); var shown=4;
-  function render(){box.innerHTML=comments.slice(0,shown).map(cmt).join('');}
-  render();
-  document.getElementById('more').addEventListener('click',function(){
-    shown = Math.min(shown+3, comments.length);
-    render(); if(shown>=comments.length) this.style.display='none';
-  });
-  try{var cc=document.getElementById('ccount'); var cv=2418;
-    setInterval(function(){ cv += Math.floor(Math.random()*3); cc.textContent=cv.toLocaleString('en-US'); }, 5000);
-  }catch(e){}
-
-  var nomes=["Ryan","Mike","Chris","Jake","Tyler","Josh","Brandon","Kevin","Derek","Aaron","Matt","Dylan","Sean","Austin","Cody","Travis","Jordan","Blake","Shane","Nathan","Logan","Evan"];
-  var cidades=["New York","Los Angeles","Chicago","Houston","Miami","Dallas","Atlanta","Phoenix","Seattle","Boston","Denver","Austin","Las Vegas","San Diego"];
-  var acoes=["just joined the circle","just subscribed","just got in","just unlocked access"];
-  var tempos=["just now","1 min ago","a few seconds ago"];
-  var toast=document.getElementById('toast'), tx=document.getElementById('toastTx'), av=document.getElementById('toastAv'), tt=document.getElementById('toastTt');
-  function rnd(a){return a[Math.floor(Math.random()*a.length)];}
-  function pop(){
-    var n=rnd(nomes);
-    av.textContent=n[0]; av.style.background=clr(n);
-    tx.innerHTML='<b>'+n+'</b> from '+rnd(cidades)+'<br>'+rnd(acoes);
-    tt.textContent=rnd(tempos);
-    toast.classList.add('show');
-    setTimeout(function(){toast.classList.remove('show');}, 4200);
-  }
-  setTimeout(pop, 2500);
-  setInterval(pop, 7000);
   try{ document.querySelectorAll('.golink').forEach(function(a){ a.addEventListener('click',function(){ try{ fbq('track','ViewContent'); }catch(e){} }); }); }catch(e){}
 })();
 </script>
 
+<div class="msticky"><a class="golink" href="https://onlyfans.com/sou.mineirinha" target="_blank" rel="noopener">💋 Enter the circle — free →</a></div>
 </body>
 </html>
